@@ -1,0 +1,509 @@
+/* Poirot Companion - slide styles.
+   Every slide is designed on a 1280 x 720 stage; js/deck.js scales the stage to fit the window. */
+
+:root {
+  /* Deck colors */
+  --navy: #2a1050;          /* slide background */
+  --navy-deep: #170a2e;
+  --navy-glow: #4a2290;
+  --pink: #8a2be2;          /* left end of the gradient */
+  --purple: #6a5acd;
+  --blue: #6a5acd;
+  --cyan: #d3d3d3;          /* right end of the gradient */
+  --logo-gradient: linear-gradient(90deg, #8a2be2, #6a5acd 50%, #d3d3d3);
+
+  --accent: #8a2be2;        /* the violet-blue accent */
+  --ink: #f6f2fc;           /* main text, light on navy */
+  --muted: #d3d3d3;
+  --strong: #ffffff;        /* bold words */
+  --dark-text: #1d1230;     /* text inside the light call-out and option boxes */
+  --page: var(--navy-deep);
+  --card: #ffffff;
+  --note-bg: #ffd700;       /* standard call-out: a soft tint of the pink */
+  --note-border: #8a2be2;
+  --warn-bg: #ffd700;       /* warning call-out */
+  --warn-border: #d64541;
+  --pass: #2e9d57;
+  --fail: #d64541;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--navy-deep);   /* the darkest blue; the slide edges fade into it, so the side bars blend in */
+  font-family: Optima, Candara, 'Gill Sans', sans-serif;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+/* ---------- Stage and slides ---------- */
+
+#stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1280px;
+  height: 720px;
+  transform-origin: center center;
+  background: var(--page);
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 56px 72px 72px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  /* every slide uses the same navy */
+  background: radial-gradient(ellipse at 50% 40%, var(--navy-glow), var(--navy) 55%, var(--navy-deep));
+  box-shadow: inset 0 0 100px 60px var(--navy-deep);   /* solid darkest blue right at the edge, fading inward */
+}
+.slide.active { display: flex; }
+
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1 { font-size: 76px; color: var(--accent); }
+h2 { font-size: 46px; margin-bottom: 22px; }
+
+/* Content slides: the title is pinned to the same spot at the top of every slide, on one line,
+   so it does not jump when you click through. The rest of the content is centered below it. */
+.slide:not(.divider):not(.title) { padding-top: 134px; }
+.slide:not(.divider):not(.title) h2 {
+  position: absolute;
+  top: 72px;
+  left: 72px;
+  right: 72px;
+  margin: 0;
+  white-space: nowrap;
+  text-align: left;   /* screenshot slides center their text, so say it here: every title starts at the left edge */
+}
+p  { font-size: 26px; line-height: 1.4; margin: 0 0 14px; }
+ul, ol { font-size: 26px; line-height: 1.4; margin: 6px 0 14px; padding-left: 1.2em; }
+li { margin-bottom: 8px; }
+strong { color: var(--strong); }
+a { color: var(--strong); }
+
+.subtitle { font-size: 32px; color: var(--muted); margin-top: 14px; }
+.hint     { position: absolute; bottom: 44px; left: 72px; font-size: 20px; color: var(--muted); }
+
+/* ---------- Layouts ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.split p, .split ul, .split ol { font-size: 24px; }
+
+.shot { margin: 0; }
+/* Screenshots already come with their own rounded corners and shadow, so no extra frame here. */
+.shot img {
+  display: block;
+  width: 100%;
+}
+.shot figcaption { font-size: 16px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+/* ---------- Section dividers ---------- */
+
+.slide.divider,
+.slide.title {
+  align-items: center;
+  text-align: center;
+}
+.slide.divider h2 { font-size: 84px; margin: 0; }
+.slide.divider h2::after {   /* gradient bar under the heading: starts as a dot, then stretches out */
+  content: "";
+  display: block;
+  width: 220px;
+  height: 8px;
+  margin: 26px auto 0;
+  border-radius: 4px;
+  background: var(--logo-gradient);
+  animation: bar-grow 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) 0.4s both;
+}
+@keyframes bar-grow {
+  from { width: 8px; }
+  to   { width: 220px; }
+}
+/* A small moustache grows on each o in the heading, as the bar stretches out. */
+.slide.divider .o { position: relative; }
+.slide.divider .o::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.60em;
+  width: 0.5em;
+  height: 0.19em;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -15 634 240'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23d8408a'/><stop offset='0.35' stop-color='%239a3fe0'/><stop offset='0.7' stop-color='%234a7be8'/><stop offset='1' stop-color='%235cc3dc'/></linearGradient></defs><path d='M 287 25 C 320 5, 340 0, 375 5 C 440 12, 490 70, 530 62 C 548 58, 562 45, 568 48 C 590 80, 570 130, 520 170 C 470 205, 400 205, 340 175 C 315 162, 300 150, 287 145 C 274 150, 259 162, 234 175 C 174 205, 104 205, 54 170 C 4 130, -16 80, 6 48 C 12 45, 26 58, 44 62 C 84 70, 134 12, 199 5 C 234 0, 254 5, 287 25 Z' fill='url(%23g)'/></svg>") center / contain no-repeat;
+  transform: translateX(-50%) scale(0);
+  animation: moustache-grow 1.4s cubic-bezier(0.25, 0.8, 0.35, 1) 0.4s both;
+}
+@keyframes moustache-grow {
+  to { transform: translateX(-50%) scale(1); }
+}
+
+.slide.title h1 {
+  background: var(--logo-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.slide.title .subtitle { color: #c9cdf0; font-size: 28px; }
+.slide.title h1 { left: 14px; }   /* a small nudge to the right so the title looks centered */
+.slide.title .hint { color: #9aa0d0; left: 0; right: 0; text-align: center; }
+.logo { width: 200px; height: 200px; margin-bottom: 18px; }
+
+.slide.title h1, .slide.title .subtitle { position: relative; animation: fade-up 0.5s ease-out 0.3s both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* Same moustache-on-the-o idea as the Part slides. The title text gets its colors from a gradient
+   clip, so the o's must stay plain text: an empty .stache sits right after each o and its
+   moustache is pulled back over that o. They grow one after the other: the first o, then the other two. */
+.slide.title .stache { position: relative; }
+.slide.title .stache::after {
+  content: "";
+  position: absolute;
+  left: -0.3em;
+  top: 0.60em;
+  width: 0.5em;
+  height: 0.19em;
+  /* White, so it stands out against the gradient letters. */
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -15 634 240'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23d8408a'/><stop offset='0.35' stop-color='%239a3fe0'/><stop offset='0.7' stop-color='%234a7be8'/><stop offset='1' stop-color='%235cc3dc'/></linearGradient></defs><path d='M 287 25 C 320 5, 340 0, 375 5 C 440 12, 490 70, 530 62 C 548 58, 562 45, 568 48 C 590 80, 570 130, 520 170 C 470 205, 400 205, 340 175 C 315 162, 300 150, 287 145 C 274 150, 259 162, 234 175 C 174 205, 104 205, 54 170 C 4 130, -16 80, 6 48 C 12 45, 26 58, 44 62 C 84 70, 134 12, 199 5 C 234 0, 254 5, 287 25 Z' fill='url(%23g)'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -15 634 240'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23d8408a'/><stop offset='0.35' stop-color='%239a3fe0'/><stop offset='0.7' stop-color='%234a7be8'/><stop offset='1' stop-color='%235cc3dc'/></linearGradient></defs><path d='M 287 25 C 320 5, 340 0, 375 5 C 440 12, 490 70, 530 62 C 548 58, 562 45, 568 48 C 590 80, 570 130, 520 170 C 470 205, 400 205, 340 175 C 315 162, 300 150, 287 145 C 274 150, 259 162, 234 175 C 174 205, 104 205, 54 170 C 4 130, -16 80, 6 48 C 12 45, 26 58, 44 62 C 84 70, 134 12, 199 5 C 234 0, 254 5, 287 25 Z' fill='url(%23g)'/></svg>") center / contain no-repeat;
+  transform: translateX(-50%) scale(0);
+  animation: moustache-grow 1.8s cubic-bezier(0.25, 0.8, 0.35, 1) 0.6s both;
+}
+.slide.title .stache:nth-of-type(n+2)::after { animation-delay: 2.2s; }
+.slide.title .stache:nth-of-type(3)::after { animation-delay: 2.6s; }
+.slide.title .stache:nth-of-type(4)::after { animation-delay: 3s; }
+@media (prefers-reduced-motion: reduce) {
+  .slide.title h1, .slide.title .subtitle, .slide.divider h2::after, .slide.divider .o::after, .slide.title .stache::after, .hotspot::before { animation: none; }
+  .slide.divider .o::after, .slide.title .stache::after { transform: translateX(-50%) scale(1); }
+}
+
+/* On slide 2 the logo is the picture next to the text. */
+.shot img.logo { width: 340px; height: 340px; margin: 0 auto; box-shadow: none; border-radius: 0; }
+
+/* A slide that is mostly one big, centered screenshot: a one-line intro, then the picture. */
+.slide.big-shot { align-items: center; text-align: center; padding-top: 128px; padding-bottom: 30px; justify-content: flex-start; }
+.slide.big-shot p { font-size: 24px; line-height: 1.4; min-height: 2.8em; margin: 0 0 12px; align-self: stretch; text-align: left; }   /* always room for two lines, so the screenshot sits at the same height on every slide */   /* the one-line intro under the heading starts at the left edge */
+.slide.big-shot .shot { width: fit-content; }
+.slide.big-shot .shot img { width: auto; height: 494px; }
+.shot.strip { margin: 4px 0 18px; text-align: center; }   /* a wide, short screenshot between the text and a call-out */
+.shot.strip img { display: inline-block; width: auto; height: 170px; }
+
+/* ---------- Hotspots ---------- */
+/* Numbered dots on a screenshot. Click one to read about that part of the screen. */
+
+.hotspots { position: relative; }
+.hotspot {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  font: 700 18px/34px inherit;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 2;
+}
+.hotspot::before {   /* the pulsing ring that says "click me" */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--pink);
+  animation: hotspot-pulse 1.8s ease-out infinite;
+}
+@keyframes hotspot-pulse {
+  from { transform: scale(1);   opacity: 0.9; }
+  to   { transform: scale(2.1); opacity: 0; }
+}
+.hotspot::after {   /* an invisible bigger area around the dot, so a click that just misses it does not change the slide */
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+}
+.hotspot.open { background: var(--purple); }   /* the dot you picked gets a different tint while its box is open */
+.hotspot.seen::before { animation: none; opacity: 0; }   /* once clicked, the dot stops pulsing and stays one color */
+
+/* The explanation box: centered on the screenshot, sitting half over its bottom edge. */
+.hotspots .tip {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 88%;
+  transform: translateX(-50%);
+  width: 600px;
+  padding: 10px 16px;
+  background: var(--note-bg);
+  color: var(--dark-text);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  z-index: 3;
+  box-sizing: border-box;
+  height: calc(2.8em + 20px);   /* always two lines tall, even when the text is one line */
+  align-items: center;
+}
+.hotspots .tip strong { color: #8a1f5a; }
+.hotspots .tip.open { display: flex; }
+
+/* ---------- Flow chart ---------- */
+/* Boxes joined by arrows. Pick an outcome (PASS, PWB, FAIL or BLOCKED) to show its path;
+   on the ticket path, Yes or No on the question shows that branch.
+   Click a box to mark it done. */
+
+.flow { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.flow-row { display: flex; align-items: center; justify-content: center; }
+.flow-down { font-size: 19px; line-height: 1; color: var(--muted); }
+.arrow { flex: none; width: 42px; text-align: center; font-size: 20px; color: var(--muted); }
+.node {
+  position: relative;
+  flex: none;
+  padding: 6px 17px;
+  background: var(--card);
+  color: var(--dark-text);
+  border-radius: 9px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.decision {   /* a question: a six-sided shape in the accent color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 80px;
+  height: 46px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+}
+.outcomes { display: flex; gap: 18px; }
+.outcome {   /* styled like the outcome buttons in Poirot: a light button with an icon; the one you pick gets a colored border */
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  padding: 6px 28px 6px 18px;
+  background: #ecedf1;
+  border: 2px solid #d9dbe3;
+  border-radius: 12px;
+  color: var(--dark-text);
+  font-size: 17.5px;
+  font-weight: 700;
+}
+.outcome .icon { width: 21px; height: 21px; flex: none; }
+.outcome.pass.chosen    { border-color: var(--pass); background: #e8f5ec; }
+.outcome.pwb.chosen     { border-color: #e0862b; background: #fbefe2; }
+.outcome.fail.chosen    { border-color: var(--fail); background: #fbe6e5; }
+.outcome.blocked.chosen { border-color: #f5c542; background: #fdf7e1; }
+.branch {
+  flex: none;
+  padding: 5px 18px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.branch.yes { background: var(--pass); }
+.branch.no  { background: var(--fail); }
+.branch.all {   /* looks like the other boxes (for example Search for existing ticket), but still works as an answer */
+  background: var(--card);
+  color: var(--dark-text);
+  border-radius: 9px;
+  padding: 6px 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  position: relative;
+}
+.flow.d1-done .branch.all { background: var(--pass); color: #fff; }   /* picked: green, like a finished box */
+button.node, button.branch, button.decision { border: 0; font-family: Optima, Candara, 'Gill Sans', sans-serif; cursor: pointer; }
+button.outcome { font-family: Optima, Candara, 'Gill Sans', sans-serif; cursor: pointer; }   /* outcomes keep their own border */
+.outcome, .branch { box-shadow: 0 0 0 0 transparent; transition: box-shadow 0.2s, opacity 0.2s, border-color 0.2s, background 0.2s; }
+.decision.done { background: var(--pass); }
+
+.node.done { background: var(--pass); color: #fff; }
+.node.done::before,
+.flow.d1-done .branch.all::before {   /* a small round check on the corner, so the box does not grow wider */
+  content: "✓";
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pass);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Both paths sit in the same spot, so the slide does not change size when you switch.
+   Each stays hidden (but keeps its space) until its outcome is picked. */
+.paths { display: grid; justify-items: center; margin-top: 9px; }   /* room for the round check that sits on a box's corner */
+.path-pass, .path-ticket { grid-area: 1 / 1; align-self: start; visibility: hidden; opacity: 0; transition: opacity 0.25s; }
+.path-pass, .path-ticket { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.flow.out-pass .path-pass,
+.flow.out-pwb .path-ticket,
+.flow.out-fail .path-ticket,
+.flow.out-blocked .path-ticket { visibility: visible; opacity: 1; }
+
+/* Each path ends with "Back to Pick test case". While a path is shown, the Pick test case box at the top pulses to show where it loops back to. */
+.flow.out-pass .loop-target,
+.flow.d2-yes .loop-target,
+.flow.d2-no .loop-target { animation: loop-pulse 1.4s ease-in-out 3; }
+@keyframes loop-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(211, 211, 211, 0); }
+  50%      { box-shadow: 0 0 0 7px rgba(211, 211, 211, 0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .loop-target, .loop-run { animation: none !important; } }
+
+/* "Does the test need multiple attempts?": Yes loops back to Run test; No, or Multiple cases complete, shows the outcomes and everything after them. */
+.attempt-row { gap: 4px; align-items: flex-start; }
+.attempt-row .pick:last-child { margin-left: 70px; }
+.pick { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.drop { font-size: 19px; line-height: 1; color: var(--muted); visibility: hidden; }   /* the arrow down from the answer you picked */
+.flow.d1-done .drop-all,
+.flow.d1-no .drop-no { visibility: visible; }   /* the arrow from Back to Run test runs straight into Multiple cases complete */
+.flow-rest { display: flex; flex-direction: column; align-items: center; gap: 5px; visibility: hidden; opacity: 0; transition: opacity 0.25s; }
+.flow.d1-no .flow-rest,
+.flow.d1-done .flow-rest { visibility: visible; opacity: 1; }
+.flow.d1-yes .yes1-row .path { visibility: visible; opacity: 1; }
+.flow.d1-yes .loop-run { animation: loop-pulse 1.4s ease-in-out 3; }
+
+/* On the ticket path, Yes and No on the question work the same way. */
+.pills2 { gap: 44px; }
+.attempt-row, .pills2 { margin-top: 9px; }   /* a little air between a purple question and its answers */
+.paths2 { display: grid; justify-items: center; margin-top: 9px; }   /* the same air between the Yes / No answers and the path under them */
+.yes2-path, .no2-path { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.25s; }
+.path { display: flex; align-items: center; visibility: hidden; opacity: 0; transition: opacity 0.25s; }
+.flow.d2-yes .yes2-path,
+.flow.d2-no .no2-path { visibility: visible; opacity: 1; }
+
+/* The label you picked gets a ring; the others dim. */
+.flow.d1-yes .branch.yes[data-decision="1"],
+.flow.d1-no .branch.no[data-decision="1"],
+.flow.d2-yes .branch.yes[data-decision="2"],
+.flow.d2-no .branch.no[data-decision="2"] { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.55); }
+.flow.has-outcome .outcome:not(.chosen),
+.flow.d1-yes .branch.no[data-decision="1"],
+.flow.d1-yes .branch.all[data-decision="1"],
+.flow.d1-done .branch.yes[data-decision="1"],
+.flow.d1-done .branch.no[data-decision="1"],
+.flow.d1-no .branch.yes[data-decision="1"],
+.flow.d1-no .branch.all[data-decision="1"],
+.flow.d2-yes .branch.no[data-decision="2"],
+.flow.d2-no .branch.yes[data-decision="2"] { opacity: 0.45; }
+
+/* ---------- Checklist ---------- */
+/* Click an item to mark it complete: the empty circle fills green and gets a check mark. Click again to undo. */
+
+.checklist { list-style: none; padding-left: 0; }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.check-item::before {
+  content: "";
+  flex: none;
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border: 3px solid var(--muted);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.check-item.done::before { content: "✓"; background: var(--pass); border-color: var(--pass); }
+
+/* Two views of the same screen: only the active one shows. The dot on each view switches to the other. */
+.view { display: none; position: relative; }
+.view.active { display: block; }
+
+/* ---------- Call-outs ---------- */
+
+.callout {
+  background: var(--note-bg);
+  border-left: 8px solid var(--note-border);
+  border-radius: 6px;
+  padding: 16px 22px;
+  font-size: 24px;
+  line-height: 1.4;
+  margin: 8px 0 16px;
+  color: var(--dark-text);
+}
+.callout strong { color: #4b1590; }
+.callout a { color: #3b2a9c; }
+.callout.warning {
+  background: var(--warn-bg);
+  border-left-color: var(--warn-border);
+}
+.callout.warning strong { color: #8a1f1c; }
+
+/* ---------- Progress bar and slide number ---------- */
+
+#work-number { position: absolute; top: 14px; right: 18px; padding: 4px 10px; border-radius: 6px; background: rgba(0, 0, 0, 0.55); color: #fff; font: 600 18px/1 Optima, Candara, 'Gill Sans', sans-serif; z-index: 6; }
+#progress { position: absolute; left: 0; bottom: 0; height: 8px; width: 0; background: var(--logo-gradient); background-size: 1280px 8px; transition: width 0.25s; z-index: 5; }
+
+/* ---------- Print to PDF: one slide per landscape page ---------- */
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #fff; }
+  #stage { position: static; transform: none !important; width: 1280px; height: auto; overflow: visible; }
+  .slide { position: relative; display: flex !important; width: 1280px; height: 720px; page-break-after: always; break-after: page; }
+  #progress, #work-number { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+/* Little magnifying glasses instead of moustaches: every o in the big headings is drawn as the logo's magnifying glass.
+   It draws itself: the ring first, then the handle, then the yellow dot. */
+.olens { display: inline-block; width: 0.75em; height: 0.75em; vertical-align: -0.2em; margin: 0 -0.1em 0 0.02em; -webkit-text-fill-color: initial; }
+.olens svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.olens .ring { stroke-dasharray: 202; animation: lens-ring 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) var(--d, 0.4s) backwards; }
+.olens .handle { stroke-dasharray: 36; animation: lens-handle 0.5s ease-out calc(var(--d, 0.4s) + 0.8s) backwards; }
+.olens .dot { transform-box: fill-box; transform-origin: center; animation: lens-dot 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 0.4s) + 1.2s) backwards; }
+@keyframes lens-ring { from { stroke-dashoffset: 202; } to { stroke-dashoffset: 0; } }
+@keyframes lens-handle { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+@keyframes lens-dot { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .olens .ring, .olens .handle, .olens .dot { animation: none; } }
+
+
+/* Demo screens are blurred on purpose: you can see the design and the layout, but not read the fake text.
+   The logo, the numbered dots and the explanations stay sharp. */
+.shot img:not(.logo) { filter: blur(7px); }

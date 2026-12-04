@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poirot Companion</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== INTRO ===== -->
+
+  <!-- Slide 1 -->
+  <section class="slide title">
+    <h1 aria-label="Poirot Companion">P<span class="olens" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>ir<span class="olens" style="--d:0.9s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>t C<span class="olens" style="--d:1.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>mpani<span class="olens" style="--d:1.9s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>n</h1>
+    <p class="subtitle">Your tool for selling and ticket tracking</p>
+    <p class="hint">Use the arrow keys or the Space bar to navigate</p>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide">
+    <div class="split">
+      <div>
+        <h2>What you’ll learn</h2>
+        <p>By the end of this guide, you’ll be able to:</p>
+        <ul>
+          <li><a href="#part-1">Install Poirot on your computer</a></li>
+          <li><a href="#part-2">Run scheduled sales and document results</a></li>
+          <li><a href="#part-3">Search for existing tickets</a></li>
+          <li><a href="#part-3">File new tickets</a></li>
+          <li><a href="#part-4">Confirm tickets that have already been filed</a></li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img class="logo" src="assets/poirot-logo.svg" alt="Poirot logo: a gradient magnifying glass with a yellow dot, on a dark purple rounded square.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== PART 1: INSTALLATION ===== -->
+
+  <!-- Slide 3 -->
+  <section class="slide divider" id="part-1">
+    <h2 aria-label="Part 1: Installing Poirot">Part 1: Installing P<span class="olens" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>ir<span class="olens" style="--d:0.9s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>t</h2>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide">
+    <h2>Requirements</h2>
+    <ul>
+      <li><strong>A current desktop operating system</strong></li>
+      <li><strong>Supported platforms</strong>—Computer, tablet, phone, watch, and TV</li>
+      <li><strong>Device Manager</strong>—Poirot connects to your device through Device Manager, so install it first:<br>
+        <a href="https://example.com/device-manager">https://example.com/device-manager</a></li>
+    </ul>
+    <div class="callout warning"><strong>Known limitation:</strong> The device’s operating system blocks developer tools on public release builds, so use a device on a sales build.</div>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide">
+    <h2>Get Poirot</h2>
+    <p>You can get Poirot from the <strong>Software Portal</strong>:<br>
+      <a href="https://example.com/poirot" target="_blank" rel="noopener">https://example.com/poirot</a>
+    </p>
+    <ul>
+      <li>Download Poirot and follow the installation prompts</li>
+      <li>Once installed, open Poirot</li>
+      <li>Grant Poirot the permissions it asks for in your system settings</li>
+      <li>Allow screen recording</li>
+    </ul>
+    <div class="callout"><strong>Updates:</strong> To check for a newer version, use <strong>Check for Updates…</strong> in the Poirot menu.</div>
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide big-shot">
+    <h2>Device connection</h2>
+    <p>Poirot connects to the device you’ll sell on. Click a dot for each step.</p>
+    <figure class="shot hotspots">
+        <img src="assets/01-device-connection.svg" alt="Poirot’s Device Selection screen with the message Plug in your device and three numbered steps: unlock the device, connect the USB cable, tap Allow on both.">
+        <button class="hotspot" style="left: 25.5%; top: 71.1%" data-tip="tip-1" aria-label="Step 1">1</button>
+        <button class="hotspot" style="left: 42.4%; top: 71.1%" data-tip="tip-2" aria-label="Step 2">2</button>
+        <button class="hotspot" style="left: 62%; top: 71.1%" data-tip="tip-3" aria-label="Step 3">3</button>
+        <div class="tip" id="tip-1"><strong>Unlock the device</strong>—unlock your device so the computer can talk to it.</div>
+        <div class="tip" id="tip-2"><strong>Connect the USB cable</strong>—plug the device into the computer.</div>
+        <div class="tip" id="tip-3"><strong>Click Allow on the computer and tap Allow on the device</strong>—Poirot picks up the device once both sides have approved the connection.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 7 -->
+  <section class="slide big-shot">
+    <h2>Check your device</h2>
+    <p>Once Poirot detects your device, Poirot shows detailed information.</p>
+    <figure class="shot hotspots">
+        <img src="assets/02-device-info.svg" alt="Poirot’s device information screen with status badges for Features, Flow, Assets and VPN, and cards for Device, App and Cloud details.">
+        <button class="hotspot" style="left: 79.5%; top: 36.4%" data-tip="tip-4" aria-label="Status badges">1</button>
+        <button class="hotspot" style="left: 50%; top: 52.4%" data-tip="tip-5" aria-label="Country">2</button>
+        <button class="hotspot" style="left: 18.5%; top: 63.5%" data-tip="tip-6" aria-label="Build">3</button>
+        <div class="tip" id="tip-4"><strong>Green badges mean ready</strong>—for example, Features: Enabled.</div>
+        <div class="tip" id="tip-5"><strong>Country</strong>—make sure it matches your assignment.</div>
+        <div class="tip" id="tip-6"><strong>Build</strong>—make sure the build number is correct.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide">
+    <h2>Setup complete</h2>
+    <p>Poirot is installed, your device is connected, and permissions are granted.</p>
+    <ul class="checklist">
+      <li><button class="check-item">Poirot installed</button></li>
+      <li><button class="check-item">Device connected and confirmed</button></li>
+      <li><button class="check-item">Screen recording enabled</button></li>
+    </ul>
+    <p>Next up: running your first sale.</p>
+  </section>
+
+  <!-- ===== PART 2: RUNNING TESTS ===== -->
+
+  <!-- Slide 9 -->
+  <section class="slide divider" id="part-2">
+    <h2 aria-label="Part 2: Selling on Poirot">Part 2: Selling <span class="olens" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>n P<span class="olens" style="--d:0.9s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>ir<span class="olens" style="--d:1.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>t</h2>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <h2>What’s a scheduled sale?</h2>
+    <p>A scheduled sale is your sales assignment for the day.</p>
+    <p>Your team lead or sales coordinator will give you a link, usually shared in your team chat. Paste it into Poirot, and Poirot loads your assigned sales for you.</p>
+    <p>Then click <strong>Continue</strong>.</p>
+    <figure class="shot strip">
+      <img src="assets/03-scheduled-test.svg" alt="The top of Poirot’s What are you selling screen, with a search box that says Paste a scheduled suite, a sale or tickets.">
+    </figure>
+    <div class="callout"><strong>Why?</strong> <strong>Continue</strong> shows you an overview of your task first. <strong>Skip Scheduled Sale Selection</strong> skips that overview and takes you straight to the first sale.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide big-shot">
+    <h2>Your sales load</h2>
+    <p>Poirot shows your scheduled sale as a grid of scopes or as a list of every case. The ⇄ dot switches views.</p>
+    <figure class="shot hotspots">
+      <div class="view active" id="view-grid">
+        <img src="assets/05-test-grid.svg" alt="Poirot’s Scheduled Sale screen in grid view: 27 cases across 13 scopes, shown as cards such as Alarms, Timers and Notes, each with a progress bar.">
+        <button class="hotspot view-switch" style="left: 94.5%; top: 18.7%" data-show="view-list" aria-label="Switch to list view">&#8644;</button>
+        <button class="hotspot" style="left: 50%; top: 34.1%" data-tip="tip-19" aria-label="Choose a scope">1</button>
+      </div>
+      <div class="view" id="view-list">
+        <img src="assets/05-test-list.svg" alt="Poirot’s All Cases screen in list view: 0 of 27 cases completed, search and filters for sellers and statuses, and a numbered list of sales.">
+        <button class="hotspot view-switch" style="left: 91.3%; top: 18.7%" data-show="view-grid" aria-label="Switch to grid view">&#8644;</button>
+        <button class="hotspot" style="left: 50%; top: 34.1%" data-tip="tip-20" aria-label="Choose a sale">1</button>
+      </div>
+      <div class="tip" id="tip-19"><strong>Choose any scope</strong> to begin.</div>
+      <div class="tip" id="tip-20"><strong>Choose any sale</strong> to start.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide big-shot">
+    <h2>The sale session screen</h2>
+    <p>When you click a sale, Poirot shows you everything you need.</p>
+    <figure class="shot hotspots">
+        <img src="assets/06-test-session.svg" alt="Poirot’s Sales Session screen with the Attempts panel on the left and Sales Instructions on the right, with Start, Finish and Cancel buttons at the bottom.">
+        <button class="hotspot" style="left: 16.6%; top: 28.3%" data-tip="tip-8" aria-label="Attempts">1</button>
+        <button class="hotspot" style="left: 63.7%; top: 28.3%" data-tip="tip-9" aria-label="Sales Instructions">2</button>
+        <button class="hotspot" style="left: 74.1%; top: 82.9%" data-tip="tip-10" aria-label="Start">3</button>
+        <button class="hotspot" style="left: 82.4%; top: 82.9%" data-tip="tip-11" aria-label="Finish">4</button>
+        <div class="tip" id="tip-8"><strong>Attempts</strong> (on the left)—track multiple sale runs.</div>
+        <div class="tip" id="tip-9"><strong>Sales Instructions</strong> (on the right)—setup steps and what to sell. Read them carefully, especially the setup steps.</div>
+        <div class="tip" id="tip-10"><strong>Start</strong>—here you start recording the sale you make manually on your device.</div>
+        <div class="tip" id="tip-11"><strong>Finish</strong>—click this when you are done with the sale.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide big-shot">
+    <h2>What was the result?</h2>
+    <p>After clicking Finish, Poirot shows the results screen.</p>
+    <figure class="shot hotspots">
+        <img src="assets/07-results-dialog.svg" alt="The Attempt 1 Results dialog with PASS, PWB, FAIL and STUCK buttons and a Files to Collect list: Screen Recording, Diagnostics, Search Index and Trace Log.">
+        <button class="hotspot" style="left: 44.8%; top: 26.6%" data-tip="tip-12" aria-label="Sales Outcome">1</button>
+        <button class="hotspot" style="left: 42.1%; top: 53.1%" data-tip="tip-13" aria-label="Files to Collect">2</button>
+        <button class="hotspot" style="left: 76.4%; top: 15.1%" data-tip="tip-14" aria-label="Save">3</button>
+        <div class="tip" id="tip-12"><strong>Sales Outcome</strong>—choose the sale outcome accordingly: <strong>PASS</strong>, <strong>PWB</strong>, <strong>FAIL</strong>, or <strong>STUCK</strong>.</div>
+        <div class="tip" id="tip-13"><strong>Files to Collect</strong>—choose which files to collect with the result.</div>
+        <div class="tip" id="tip-14"><strong>Save</strong>—click Save when you have chosen the outcome and the files.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide big-shot">
+    <h2>Reporting your results</h2>
+    <p>This slide follows the <strong>PASS</strong> path. You’ll learn how to report a ticket <a href="#part-3"><strong>later in the module</strong></a>.</p>
+    <figure class="shot hotspots">
+        <img src="assets/10-test-triage.svg" alt="Poirot’s Sales Triage screen with a Sales Domain field and two ticket options: Find or File a Ticket and Continue Without Ticket, which is selected.">
+        <button class="hotspot" style="left: 35%; top: 29.2%" data-tip="tip-15" aria-label="Sales Domain">1</button>
+        <button class="hotspot" style="left: 70%; top: 56.9%" data-tip="tip-16" aria-label="Find or File a Ticket">2</button>
+        <button class="hotspot" style="left: 70%; top: 68.3%" data-tip="tip-18" aria-label="Continue Without Ticket">3</button>
+        <div class="tip" id="tip-15"><strong>Sales Domain</strong>—name the domain you sold in.</div>
+        <div class="tip" id="tip-16"><strong>Find or File a Ticket</strong>—not needed for a PASS. Tickets come later in the module.</div>
+        <div class="tip" id="tip-18"><strong>Continue Without Ticket</strong>—for a PASS, choose this. Nothing goes to Ticket; report the result on the scheduled sale next.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide big-shot">
+    <h2>Push to scheduled sale</h2>
+    <p>This screen sends your sale results back to the scheduled sale suite.</p>
+    <figure class="shot hotspots">
+        <img src="assets/09-push-no-ticket.svg" alt="Poirot’s Push to Scheduled Sale screen with an empty Related Ticket box, an Actual Results summary and an Attachments list.">
+        <button class="hotspot" style="left: 24.8%; top: 29.2%" data-tip="tip-21" aria-label="Related Ticket">1</button>
+        <button class="hotspot" style="left: 26.9%; top: 54.9%" data-tip="tip-22" aria-label="Actual Results">2</button>
+        <button class="hotspot" style="left: 73.7%; top: 54.9%" data-tip="tip-23" aria-label="Attachments">3</button>
+        <button class="hotspot" style="left: 94.3%; top: 84.3%" data-tip="tip-24" aria-label="Push to Scheduled Sale">4</button>
+        <div class="tip" id="tip-21"><strong>Related Ticket</strong> (optional)—leave blank if the sale passed.</div>
+        <div class="tip" id="tip-22"><strong>Actual Results</strong> (toggle on)—a summary of your attempts.</div>
+        <div class="tip" id="tip-23"><strong>Attachments</strong>—which files to include.</div>
+        <div class="tip" id="tip-24"><strong>Push to Scheduled Sale</strong>—click it to send your results.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 16 -->
+  <section class="slide big-shot">
+    <h2>Back to the sale list</h2>
+    <p>Poirot marks this sale as complete and takes you back to the sale list. Click a dot to learn what changed.</p>
+    <figure class="shot hotspots">
+        <img src="assets/08-test-list-after-push.svg" alt="Poirot’s All Cases list with 1 of 27 cases completed. Case 2 shows a green PASS badge, and the other cases below it show NO VALUE.">
+        <button class="hotspot" style="left: 80%; top: 18.6%" data-tip="tip-45" aria-label="Cases completed">1</button>
+        <button class="hotspot" style="left: 90.8%; top: 42.3%" data-tip="tip-46" aria-label="Status badge">2</button>
+        <button class="hotspot" style="left: 50%; top: 53.7%" data-tip="tip-47" aria-label="Next sale">3</button>
+        <div class="tip" id="tip-45"><strong>1 of 27 cases completed</strong>—Poirot tracks everything automatically: attempts, results, and time spent.</div>
+        <div class="tip" id="tip-46"><strong>Status badge</strong>—the case now shows the result you pushed.</div>
+        <div class="tip" id="tip-47"><strong>Next sale</strong>—pick your next sale and repeat.</div>
+    </figure>
+  </section>
+
+  <!-- Summary of Part 2 -->
+  <section class="slide">
+    <h2>Summary: running a sale</h2>
+    <ul class="checklist">
+      <li><button class="check-item">Paste the scheduled sale link</button></li>
+      <li><button class="check-item">Pick a sale</button></li>
+      <li><button class="check-item">Run the sale and choose the outcome</button></li>
+      <li><button class="check-item">Continue Without Ticket for a PASS</button></li>
+      <li><button class="check-item">Push to Scheduled Sale</button></li>
+    </ul>
+    <p>Next up: the <strong>ticket</strong> path, for when a sale doesn’t pass.</p>
+  </section>
+
+  <!-- ===== PART 3: FILING A TICKET ===== -->
+
+  <!-- Slide 17 -->
+  <section class="slide divider" id="part-3">
+    <h2 aria-label="Part 3: Tickets on Poirot">Part 3: Tickets <span class="olens" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>n P<span class="olens" style="--d:0.9s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>ir<span class="olens" style="--d:1.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>t</h2>
+  </section>
+
+  <!-- Slide 18 -->
+  <section class="slide">
+    <h2>Three ways to work with tickets</h2>
+    <p>Poirot gives you three ways to work with tickets:</p>
+    <ul>
+      <li><strong>Search for tickets</strong>—look up existing tickets for a failing sale</li>
+      <li><strong>File a new ticket</strong>—report a new bug you’ve found</li>
+      <li><strong>Confirm tickets in bulk</strong>—review and confirm multiple tickets at once</li>
+    </ul>
+    <p>This section covers the first two: searching for and filing tickets.</p>
+  </section>
+
+
+  <!-- Slide 20 -->
+  <section class="slide big-shot">
+    <h2>Find or file a new ticket</h2>
+    <p>Last time, you chose Continue Without Ticket. This time the sale failed, so choose Find or File a Ticket.</p>
+    <figure class="shot hotspots">
+        <img src="assets/13-triage-file-ticket.svg" alt="Poirot’s Sales Triage screen while files are collecting, with a Sales Domain field and two ticket options: Find or File a Ticket, which is selected, and Continue Without Ticket.">
+        <button class="hotspot" style="left: 34.2%; top: 29.2%" data-tip="tip-29" aria-label="Sales Domain">1</button>
+        <button class="hotspot" style="left: 55.3%; top: 56.9%" data-tip="tip-30" aria-label="Find or File a Ticket">2</button>
+        <div class="tip" id="tip-29"><strong>Sales Domain</strong>—name the domain you sold in.</div>
+        <div class="tip" id="tip-30"><strong>Find or File a Ticket</strong>—if it’s a real bug you found, choose this.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 21 -->
+  <section class="slide big-shot">
+    <h2>Sales result screen</h2>
+    <p>Make sure the information here is correct. Poirot uses this same information to search for existing tickets and to file new ones, depending on your case.</p>
+    <figure class="shot hotspots">
+        <img src="assets/14-test-result.svg" alt="Poirot’s Sales Result screen with a Trigger box and side-by-side Expected Results and Actual Results boxes.">
+        <button class="hotspot" style="left: 34.2%; top: 29.2%" data-tip="tip-33" aria-label="Trigger">1</button>
+        <button class="hotspot" style="left: 23.7%; top: 47.4%" data-tip="tip-34" aria-label="Expected Results">2</button>
+        <button class="hotspot" style="left: 71.1%; top: 47.4%" data-tip="tip-35" aria-label="Actual Results">3</button>
+        <div class="tip" id="tip-33"><strong>Trigger</strong>—what you did to start the sale.</div>
+        <div class="tip" id="tip-34"><strong>Expected Results</strong>—pre-filled from the sale.</div>
+        <div class="tip" id="tip-35"><strong>Actual Results</strong>—from device logs. Edit them if needed.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 22 -->
+  <section class="slide">
+    <h2>How Poirot searches for tickets</h2>
+    <p>Poirot searches the ticket database for matching issues. These two criteria are important:</p>
+    <ul>
+      <li><strong>Suite sale link</strong>—points to the specific sale you’re running</li>
+      <li><strong>Product keyword</strong>—helps find related bugs</li>
+    </ul>
+    <div class="callout"><strong>Why?</strong> Poirot uses this information for searching, even when you’re not using Poirot to file. This helps everyone find existing tickets and avoid duplicates.</div>
+    <p>Poirot now searches the database. If it finds matching tickets, you can review them and attach your result to one. If not, you’ll file a new one.</p>
+  </section>
+
+  <!-- Slide 23 -->
+  <section class="slide big-shot">
+    <h2>Poirot writes it for you</h2>
+    <p>If Poirot finds no matching tickets, it takes you to file a new one. Poirot uses AI to automatically generate your ticket.</p>
+    <figure class="shot hotspots">
+        <img src="assets/15-new-ticket.svg" alt="Poirot’s New Ticket form with a pre-filled Title, a Component dropdown, an Attachments row and a Ticket Description.">
+        <button class="hotspot" style="left: 71%; top: 30.7%" data-tip="tip-38" aria-label="Ticket Title">1</button>
+        <button class="hotspot" style="left: 34.2%; top: 36.8%" data-tip="tip-39" aria-label="Ticket Description">2</button>
+        <button class="hotspot" style="left: 83%; top: 40.9%" data-tip="tip-36" aria-label="Component">3</button>
+        <button class="hotspot" style="left: 74.9%; top: 48.3%" data-tip="tip-37" aria-label="Attachments">4</button>
+        <div class="tip" id="tip-38"><strong>Ticket Title</strong>—pre-filled with country, build, and description.</div>
+        <div class="tip" id="tip-39"><strong>Ticket Description</strong>—a full structured report with sale details, steps and results.</div>
+        <div class="tip" id="tip-36"><strong>Component</strong>—you select it from the dropdown (for example, Alarms or Notes).</div>
+        <div class="tip" id="tip-37"><strong>Attachments</strong>—screen recording, diagnostics, and trace logs, all collected automatically.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 24 -->
+  <section class="slide">
+    <h2>Your responsibility</h2>
+    <div class="callout warning">
+      <strong>Important:</strong> Even though Poirot generates this automatically, <strong>you are responsible</strong> for making sure it’s accurate.
+    </div>
+    <p>Read through and confirm:</p>
+    <ul class="checklist">
+      <li><button class="check-item">Component is correct</button></li>
+      <li><button class="check-item">Title clearly describes the bug</button></li>
+      <li><button class="check-item">Description accurately captures what happened</button></li>
+      <li><button class="check-item">All technical details (build, country, device) are right</button></li>
+    </ul>
+    <p>You can edit all the information in the Description section.</p>
+  </section>
+
+  <!-- Slide 25 -->
+  <section class="slide big-shot">
+    <h2>Back to Push to scheduled sale</h2>
+    <p>After creating the ticket, Poirot returns you to the Push to Scheduled Sale screen. Notice what changed.</p>
+    <figure class="shot hotspots">
+        <img src="assets/17-push-with-ticket.svg" alt="Poirot’s Push to Scheduled Sale screen with the new ticket shown in the Related Ticket field with a green checkmark, an Actual Results summary and an Attachments list.">
+        <button class="hotspot" style="left: 30%; top: 29.2%" data-tip="tip-42" aria-label="Related Ticket">1</button>
+        <button class="hotspot" style="left: 25%; top: 54.9%" data-tip="tip-43" aria-label="Actual Results">2</button>
+        <button class="hotspot" style="left: 74%; top: 54.9%" data-tip="tip-44" aria-label="Attachments">3</button>
+        <div class="tip" id="tip-42"><strong>Related Ticket</strong>—now shows your new ticket with a green checkmark and the ticket number.</div>
+        <div class="tip" id="tip-43"><strong>Actual Results</strong>—written to the case’s results field.</div>
+        <div class="tip" id="tip-44"><strong>Attachments</strong>—make sure the relevant files are included.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 26 -->
+  <section class="slide big-shot">
+    <h2>Report everything</h2>
+    <p>Click <strong>Push to Scheduled Sale</strong> to send your results and ticket to the scheduled sale suite. Poirot then takes you back to the sale list.</p>
+    <figure class="shot hotspots">
+        <img src="assets/16-test-list-after-fail.svg" alt="Poirot’s All Cases list with 1 of 27 cases completed. Case 3, Snooze an alarm, shows a red FAIL badge and 1 related ticket.">
+        <button class="hotspot" style="left: 52.1%; top: 44.8%" data-tip="tip-40" aria-label="Related ticket">1</button>
+        <button class="hotspot" style="left: 84.8%; top: 44.8%" data-tip="tip-41" aria-label="FAIL badge">2</button>
+        <div class="tip" id="tip-40"><strong>1 related ticket</strong>—the ticket you filed is now linked to this sale.</div>
+        <div class="tip" id="tip-41"><strong>FAIL</strong>—your result is recorded on the sale, and the completed count goes up.</div>
+    </figure>
+  </section>
+
+
+  <!-- ===== PART 4: TICKET VERIFICATION ===== -->
+
+  <!-- Slide 28 -->
+  <section class="slide divider" id="part-4">
+    <h2 aria-label="Part 4: Ticket confirmation">Part 4: Ticket c<span class="olens" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>nfirmati<span class="olens" style="--d:0.9s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>n</h2>
+  </section>
+
+  <!-- Slide 29 -->
+  <section class="slide">
+    <h2>Confirming existing tickets</h2>
+    <p>Poirot has another workflow for dealing with already filed issues, whether you reported them or someone else did.</p>
+    <p>Instead of pasting a scheduled sale link at the beginning, you can paste ticket links. This lets you confirm multiple tickets in bulk.</p>
+    <figure class="shot strip">
+      <img src="assets/03-scheduled-test.svg" alt="The top of Poirot’s What are you selling screen, with a search box that says Paste a scheduled suite, a sale or tickets.">
+    </figure>
+  </section>
+
+  <!-- Slide 30 -->
+  <section class="slide big-shot">
+    <h2>Confirm tickets one at a time</h2>
+    <p>After pasting the ticket links, Poirot shows them as a list. You can confirm each ticket by choosing one at a time from the list.</p>
+    <figure class="shot hotspots">
+        <img src="assets/18-ticket-verification.svg" alt="Poirot’s Ticket Confirmation screen: 5 tickets listed with their state, country and build, the first one selected, and Back, Refresh and Confirm buttons at the bottom.">
+        <button class="hotspot" style="left: 75%; top: 38.7%" data-tip="tip-v1" aria-label="Choose a ticket">1</button>
+        <button class="hotspot" style="left: 25.9%; top: 49.5%" data-tip="tip-v2" aria-label="State">2</button>
+        <div class="tip" id="tip-v1"><strong>Choose a ticket</strong>—click a ticket in the list to select it, then click <strong>Confirm</strong> to check it.</div>
+        <div class="tip" id="tip-v2"><strong>State</strong>—the ticket’s current state, for example Investigating, Recheck or Resolved.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 31 -->
+  <section class="slide big-shot">
+    <h2>Add to ticket screen</h2>
+    <p>After the sale, Poirot takes you to the Add to Ticket screen. Add the automated comment as-is, or edit it. The ⇄ dot switches between the two.</p>
+    <figure class="shot hotspots">
+      <div class="view active" id="view-verification">
+        <img src="assets/19-add-to-ticket-verification.svg" alt="Poirot’s Add to Ticket screen with the target ticket, two attachments, and the Confirmation tab of Ticket Comment selected, showing the automated comment.">
+        <button class="hotspot view-switch" style="left: 74.8%; top: 54.6%" data-show="view-custom" aria-label="Show the Custom comment">&#8644;</button>
+        <button class="hotspot" style="left: 63.2%; top: 29.2%" data-tip="tip-a1" aria-label="Attachments">1</button>
+        <button class="hotspot" style="left: 81.6%; top: 79.7%" data-tip="tip-a2" aria-label="Ticket Comment">2</button>
+      </div>
+      <div class="view" id="view-custom">
+        <img src="assets/19-add-to-ticket-custom.svg" alt="Poirot’s Add to Ticket screen with the Custom tab of Ticket Comment selected, showing an empty box for your own comment.">
+        <button class="hotspot view-switch" style="left: 74.8%; top: 54.6%" data-show="view-verification" aria-label="Show the Confirmation comment">&#8644;</button>
+        <button class="hotspot" style="left: 63.2%; top: 29.2%" data-tip="tip-a1" aria-label="Attachments">1</button>
+        <button class="hotspot" style="left: 81.6%; top: 79.7%" data-tip="tip-a3" aria-label="Ticket Comment">2</button>
+      </div>
+      <div class="tip" id="tip-a1"><strong>Attachments</strong>—check the files Poirot will add to the ticket. Uncheck any you don’t want to attach.</div>
+      <div class="tip" id="tip-a2"><strong>Ticket Comment</strong>—read the automated comment before you add it. Check that the build, device, and country are right.</div>
+      <div class="tip" id="tip-a3"><strong>Ticket Comment</strong>—write your own comment here, or switch back to Confirmation for the automated one.</div>
+    </figure>
+  </section>
+
+  <!-- Slide 32 -->
+  <section class="slide big-shot">
+    <h2>Back to the ticket list</h2>
+    <p>After completing the confirmation, Poirot takes you back to the ticket list. Poirot marks the ticket you confirmed as complete.</p>
+    <figure class="shot hotspots">
+        <img src="assets/20-ticket-list-after-verify.svg" alt="Poirot’s Ticket Confirmation screen after a confirmation: the first ticket now shows a grey Resolved badge, and the other tickets still show Recheck.">
+        <button class="hotspot" style="left: 58%; top: 35.7%" data-tip="tip-r1" aria-label="Confirmed ticket">1</button>
+        <button class="hotspot" style="left: 75%; top: 52.8%" data-tip="tip-r2" aria-label="Next ticket">2</button>
+        <div class="tip" id="tip-r1"><strong>Confirmed ticket</strong>—Poirot marks it as complete. Its state now shows Resolved.</div>
+        <div class="tip" id="tip-r2"><strong>Next ticket</strong>—pick another ticket from the list and click <strong>Confirm</strong> to continue.</div>
+    </figure>
+  </section>
+
+
+  <!-- ===== WRAP-UP ===== -->
+
+  <!-- Slide 34 -->
+  <section class="slide">
+    <h2>Don’t forget</h2>
+    <ul>
+      <li><strong>Device Manager</strong> required before installing Poirot</li>
+      <li><strong>Device Selection</strong> appears after every sale (confirm and continue)</li>
+      <li><strong>Run multiple attempts</strong> when results seem inconsistent</li>
+      <li><strong>Review AI-generated ticket descriptions</strong>—you’re responsible for accuracy</li>
+      <li><strong>Push to Scheduled Sale</strong> reports your work back to the suite</li>
+      <li><strong>Most sales pass</strong>—filing tickets is the exception, not the rule</li>
+    </ul>
+  </section>
+
+  <!-- Slide 35 -->
+  <section class="slide">
+    <h2>Getting help</h2>
+    <ul>
+      <li>Ask your <strong>mentor</strong></li>
+      <li>Ask in the <a href="https://example.com/poirot-help" target="_blank" rel="noopener"><strong>Poirot help chat</strong></a></li>
+      <li>Check your <strong>team chat channel</strong></li>
+      <li>Review this guide anytime</li>
+      <li>Look for the <strong>How Selling Works</strong> button in Poirot for quick tips</li>
+    </ul>
+    <p>Happy selling!</p>
+  </section>
+
+  <!-- Slide 36 -->
+  <section class="slide divider">
+    <h2 aria-label="Thank you">Thank y<span class="olens" style="--d:0.4s" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="97" y2="0"><stop offset="0" stop-color="#8a2be2"/><stop offset="0.5" stop-color="#6a5acd"/><stop offset="1" stop-color="#d3d3d3"/></linearGradient></defs><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="url(#lg)" stroke-width="12" transform="rotate(-90 40 40)"/><path class="handle" d="M64 64 L91 91" stroke="url(#lg)" stroke-width="13" stroke-linecap="round" fill="none"/><circle class="dot" cx="48" cy="49" r="6" fill="#ffd700"/></svg></span>u</h2>
+  </section>
+
+  <div id="progress"></div>
+</div>
+
+<script src="js/deck.js"></script>
+</body>
+</html>
